@@ -1,0 +1,188 @@
+<Window x:Class="ImageGeneratorMacro.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Mege.space 이미지 생성 매크로"
+        Width="780" Height="680"
+        MinWidth="680" MinHeight="550"
+        Background="{StaticResource BackgroundBrush}"
+        WindowStartupLocation="CenterScreen">
+
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- 헤더 -->
+        <Border Grid.Row="0" Background="{StaticResource SurfaceBrush}" CornerRadius="8" Padding="16,12" Margin="0,0,0,16">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <StackPanel Grid.Column="0">
+                    <TextBlock Text="Mege.space 이미지 생성 매크로"
+                               Foreground="White" FontSize="18" FontWeight="Bold"/>
+                    <TextBlock x:Name="StatusTextBlock"
+                               Text="대기 중"
+                               Foreground="{StaticResource SubTextBrush}" FontSize="12" Margin="0,4,0,0"/>
+                </StackPanel>
+                <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                    <TextBlock x:Name="ProgressTextBlock" Text="0 / 0"
+                               Foreground="{StaticResource AccentBrush}" FontSize="14"
+                               FontWeight="Bold" Margin="0,0,16,0" VerticalAlignment="Center"/>
+                    <Button x:Name="SelectorConfigButton" Content="⚙ 선택자 설정"
+                            Style="{StaticResource SecondaryButton}"
+                            Click="SelectorConfigButton_Click" Margin="0,0,8,0"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- 설정 패널 -->
+        <Border Grid.Row="1" Background="{StaticResource SurfaceBrush}" CornerRadius="8" Padding="16" Margin="0,0,0,12">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="12"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- 왼쪽: 파일 설정 -->
+                <StackPanel Grid.Column="0">
+                    <TextBlock Text="파일 설정" Style="{StaticResource SectionHeader}"/>
+
+                    <TextBlock Text="프롬프트 파일 (.txt, 줄마다 프롬프트 1개)" Style="{StaticResource FieldLabel}"/>
+                    <Grid Margin="0,0,0,10">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="8"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBox x:Name="PromptsFileTextBox" Grid.Column="0"
+                                 Style="{StaticResource DarkTextBox}"
+                                 IsReadOnly="True"/>
+                        <Button Grid.Column="2" Content="찾아보기" Style="{StaticResource SecondaryButton}"
+                                Click="BrowsePromptsFile_Click" Padding="10,6"/>
+                    </Grid>
+
+                    <TextBlock Text="이미지 저장 폴더" Style="{StaticResource FieldLabel}"/>
+                    <Grid Margin="0,0,0,10">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="8"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBox x:Name="SaveFolderTextBox" Grid.Column="0"
+                                 Style="{StaticResource DarkTextBox}"
+                                 IsReadOnly="True"/>
+                        <Button Grid.Column="2" Content="찾아보기" Style="{StaticResource SecondaryButton}"
+                                Click="BrowseSaveFolder_Click" Padding="10,6"/>
+                    </Grid>
+
+                    <TextBlock Text="Chrome 프로필 폴더 (빈 칸이면 기본 프로필)" Style="{StaticResource FieldLabel}"/>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="8"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBox x:Name="ChromeProfileTextBox" Grid.Column="0"
+                                 Style="{StaticResource DarkTextBox}"
+                                 IsReadOnly="True"/>
+                        <Button Grid.Column="2" Content="찾아보기" Style="{StaticResource SecondaryButton}"
+                                Click="BrowseChromeProfile_Click" Padding="10,6"/>
+                    </Grid>
+                </StackPanel>
+
+                <Rectangle Grid.Column="1" Fill="#37474F" Width="1" Margin="6,0"/>
+
+                <!-- 오른쪽: 실행 설정 -->
+                <StackPanel Grid.Column="2">
+                    <TextBlock Text="실행 설정" Style="{StaticResource SectionHeader}"/>
+
+                    <TextBlock Text="반복 인터벌 (초)" Style="{StaticResource FieldLabel}"/>
+                    <Grid Margin="0,0,0,10">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="8"/>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBox x:Name="IntervalTextBox" Grid.Column="0" Text="90"
+                                 Style="{StaticResource NumericBox}"
+                                 PreviewTextInput="NumberOnly_PreviewTextInput"/>
+                        <TextBlock Grid.Column="2" Text="초" Foreground="{StaticResource SubTextBrush}"
+                                   VerticalAlignment="Center"/>
+                    </Grid>
+
+                    <TextBlock Text="최대 반복 횟수 (0 = 무제한)" Style="{StaticResource FieldLabel}"/>
+                    <Grid Margin="0,0,0,10">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="8"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBox x:Name="MaxIterTextBox" Grid.Column="0" Text="0"
+                                 Style="{StaticResource NumericBox}"
+                                 PreviewTextInput="NumberOnly_PreviewTextInput"/>
+                        <TextBlock Grid.Column="2" Text="회 (0=무제한)" Foreground="{StaticResource SubTextBrush}"
+                                   VerticalAlignment="Center"/>
+                    </Grid>
+
+                    <TextBlock Text="사이트 URL" Style="{StaticResource FieldLabel}"/>
+                    <TextBox x:Name="TargetUrlTextBox" Text="https://mege.space"
+                             Style="{StaticResource DarkTextBox}" Margin="0,0,0,10"/>
+
+                    <CheckBox x:Name="ShuffleCheckBox" Content="프롬프트 순서 섞기"
+                              Foreground="{StaticResource TextBrush}" FontSize="12"
+                              Margin="0,4,0,0"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- 컨트롤 버튼 -->
+        <Grid Grid.Row="2" Margin="0,0,0,12">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="8"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="8"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            <Button x:Name="StartButton" Grid.Column="0" Content="▶  매크로 시작"
+                    Style="{StaticResource PrimaryButton}" Height="42" FontSize="14"
+                    Click="StartButton_Click"/>
+            <Button x:Name="StopButton" Grid.Column="2" Content="■  중지"
+                    Style="{StaticResource DangerButton}" Height="42" FontSize="14"
+                    IsEnabled="False"
+                    Click="StopButton_Click"/>
+            <Button x:Name="ClearLogButton" Grid.Column="4" Content="로그 지우기"
+                    Style="{StaticResource SecondaryButton}" Height="42"
+                    Click="ClearLogButton_Click"/>
+        </Grid>
+
+        <!-- 로그 -->
+        <Border Grid.Row="3" Background="{StaticResource SurfaceBrush}" CornerRadius="8" Padding="12">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+                <TextBlock Grid.Row="0" Text="실행 로그" Style="{StaticResource SectionHeader}"/>
+                <ScrollViewer Grid.Row="1" x:Name="LogScrollViewer"
+                              VerticalScrollBarVisibility="Auto">
+                    <TextBox x:Name="LogTextBox"
+                             Background="Transparent"
+                             Foreground="#B2DFDB"
+                             FontFamily="Consolas" FontSize="11"
+                             BorderThickness="0"
+                             IsReadOnly="True"
+                             TextWrapping="Wrap"
+                             VerticalAlignment="Top"/>
+                </ScrollViewer>
+            </Grid>
+        </Border>
+    </Grid>
+</Window>
