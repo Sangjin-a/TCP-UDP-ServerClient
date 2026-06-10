@@ -1,0 +1,68 @@
+{
+  "name": "폼 자동 입력 예제",
+  "settings": {
+    "headless": false,
+    "slow_mo": 150,
+    "browser": "chromium",
+    "viewport": { "width": 1280, "height": 900 }
+  },
+  "steps": [
+    {
+      "action": "navigate",
+      "url": "https://example.com/form",
+      "label": "폼 페이지 열기"
+    },
+    {
+      "action": "fill",
+      "selector": "#name",
+      "text": "홍길동",
+      "label": "이름 입력"
+    },
+    {
+      "action": "fill",
+      "selector": "#email",
+      "text": "hong@example.com",
+      "label": "이메일 입력"
+    },
+    {
+      "action": "select",
+      "selector": "#country",
+      "label_": "한국",
+      "label": "국가 선택"
+    },
+    {
+      "action": "check",
+      "selector": "#agree_terms",
+      "checked": true,
+      "label": "약관 동의 체크"
+    },
+    {
+      "action": "type",
+      "selector": "#message",
+      "text": "안녕하세요!\n자동 입력 테스트 메시지입니다.",
+      "delay": 50,
+      "label": "메시지 입력"
+    },
+    {
+      "action": "scroll",
+      "y": 400,
+      "label": "아래로 스크롤"
+    },
+    {
+      "action": "click",
+      "selector": "button[type='submit']",
+      "label": "제출 버튼 클릭"
+    },
+    {
+      "action": "wait",
+      "ms": 2000,
+      "label": "제출 후 대기"
+    },
+    {
+      "action": "screenshot",
+      "path": "form_submitted.png",
+      "full_page": true,
+      "label": "제출 완료 스크린샷"
+    }
+  ]
+}

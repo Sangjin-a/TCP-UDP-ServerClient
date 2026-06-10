@@ -1,0 +1,43 @@
+{
+  "name": "반복 액션 예제",
+  "settings": {
+    "headless": false,
+    "slow_mo": 200
+  },
+  "steps": [
+    {
+      "action": "navigate",
+      "url": "https://www.google.com",
+      "label": "시작 페이지"
+    },
+    {
+      "action": "repeat",
+      "times": 3,
+      "label": "3번 반복",
+      "steps": [
+        {
+          "action": "wait",
+          "selector": "textarea[name='q']",
+          "state": "visible"
+        },
+        {
+          "action": "fill",
+          "selector": "textarea[name='q']",
+          "text": "테스트 검색어"
+        },
+        {
+          "action": "press",
+          "key": "Enter"
+        },
+        {
+          "action": "wait",
+          "ms": 1500
+        },
+        {
+          "action": "navigate",
+          "url": "https://www.google.com"
+        }
+      ]
+    }
+  ]
+}

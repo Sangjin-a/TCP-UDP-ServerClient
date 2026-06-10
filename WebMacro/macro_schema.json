@@ -1,0 +1,80 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "WebMacro 설정 파일 스키마",
+  "type": "object",
+  "required": ["steps"],
+  "properties": {
+    "name": {
+      "type": "string",
+      "description": "매크로 이름"
+    },
+    "settings": {
+      "type": "object",
+      "properties": {
+        "headless": { "type": "boolean", "default": false, "description": "창 없이 실행" },
+        "slow_mo":  { "type": "integer", "default": 0,     "description": "각 액션 사이 지연 (ms)" },
+        "browser":  { "type": "string",  "default": "chromium", "enum": ["chromium", "firefox", "webkit"] },
+        "viewport": {
+          "type": "object",
+          "properties": {
+            "width":  { "type": "integer", "default": 1280 },
+            "height": { "type": "integer", "default": 720 }
+          }
+        },
+        "user_agent": { "type": "string" }
+      }
+    },
+    "steps": {
+      "type": "array",
+      "items": { "$ref": "#/definitions/step" }
+    }
+  },
+  "definitions": {
+    "step": {
+      "type": "object",
+      "required": ["action"],
+      "properties": {
+        "action": {
+          "type": "string",
+          "description": "액션 종류",
+          "enum": ["navigate","click","type","fill","press","wait","scroll","screenshot","select","hover","check","eval","repeat"]
+        },
+        "label":    { "type": "string", "description": "콘솔 출력용 설명" },
+        "on_error": { "type": "string", "default": "raise", "enum": ["raise","skip","stop"], "description": "오류 발생 시 처리" },
+        "timeout":  { "type": "integer", "description": "대기 제한 시간 (ms)" },
+
+        "url":        { "type": "string", "description": "[navigate] 이동할 URL" },
+        "wait_until": { "type": "string", "default": "load", "enum": ["load","domcontentloaded","networkidle"] },
+
+        "selector": { "type": "string", "description": "[click/type/fill/wait/...] CSS 셀렉터 또는 XPath" },
+        "button":   { "type": "string", "default": "left", "enum": ["left","right","middle"] },
+        "double":   { "type": "boolean", "default": false, "description": "[click] 더블 클릭 여부" },
+
+        "text":  { "type": "string", "description": "[type/fill] 입력할 텍스트 (\\n 줄바꿈 가능)" },
+        "clear": { "type": "boolean", "default": false, "description": "[type] 입력 전 기존 내용 삭제" },
+        "delay": { "type": "integer", "default": 0, "description": "[type] 글자 사이 입력 지연 (ms)" },
+
+        "key": { "type": "string", "description": "[press] 키 이름 (Enter, Tab, Escape, ArrowDown ...)" },
+
+        "ms":    { "type": "integer", "description": "[wait] 대기 시간 (ms)" },
+        "state": { "type": "string", "default": "visible", "enum": ["visible","hidden","attached","detached"], "description": "[wait] 셀렉터 대기 상태" },
+
+        "x": { "type": "integer", "default": 0, "description": "[scroll] 가로 스크롤 양" },
+        "y": { "type": "integer", "default": 300, "description": "[scroll] 세로 스크롤 양" },
+
+        "path":      { "type": "string",  "description": "[screenshot] 저장 경로" },
+        "full_page": { "type": "boolean", "default": false, "description": "[screenshot] 전체 페이지 캡처" },
+
+        "value": { "type": "string",  "description": "[select] option value 값" },
+        "index": { "type": "integer", "description": "[select] option 인덱스" },
+
+        "checked": { "type": "boolean", "default": true, "description": "[check] 체크 여부" },
+
+        "script": { "type": "string", "description": "[eval] 실행할 JavaScript 코드" },
+
+        "times": { "type": "integer", "default": 1, "description": "[repeat] 반복 횟수" },
+        "steps": { "type": "array",   "items": { "$ref": "#/definitions/step" }, "description": "[repeat] 반복할 스텝 목록" }
+      }
+    }
+  }
+}

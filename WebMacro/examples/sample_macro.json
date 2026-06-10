@@ -1,0 +1,51 @@
+{
+  "name": "구글 검색 예제",
+  "settings": {
+    "headless": false,
+    "slow_mo": 300,
+    "browser": "chromium",
+    "viewport": { "width": 1280, "height": 720 }
+  },
+  "steps": [
+    {
+      "action": "navigate",
+      "url": "https://www.google.com",
+      "label": "구글 홈페이지 열기"
+    },
+    {
+      "action": "wait",
+      "selector": "textarea[name='q']",
+      "state": "visible",
+      "label": "검색창 대기"
+    },
+    {
+      "action": "click",
+      "selector": "textarea[name='q']",
+      "label": "검색창 클릭"
+    },
+    {
+      "action": "type",
+      "selector": "textarea[name='q']",
+      "text": "Playwright 웹 자동화",
+      "delay": 80,
+      "label": "검색어 입력 (타이핑 효과)"
+    },
+    {
+      "action": "press",
+      "key": "Enter",
+      "label": "엔터 키 입력"
+    },
+    {
+      "action": "wait",
+      "selector": "#search",
+      "state": "visible",
+      "label": "검색 결과 대기"
+    },
+    {
+      "action": "screenshot",
+      "path": "google_result.png",
+      "full_page": false,
+      "label": "결과 스크린샷 저장"
+    }
+  ]
+}

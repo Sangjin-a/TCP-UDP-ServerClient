@@ -1,0 +1,46 @@
+{
+  "name": "로그인 매크로 예제",
+  "settings": {
+    "headless": false,
+    "slow_mo": 200,
+    "browser": "chromium",
+    "viewport": { "width": 1280, "height": 800 }
+  },
+  "steps": [
+    {
+      "action": "navigate",
+      "url": "https://example.com/login",
+      "label": "로그인 페이지 이동"
+    },
+    {
+      "action": "fill",
+      "selector": "#username",
+      "text": "my_user@example.com",
+      "label": "아이디 입력"
+    },
+    {
+      "action": "fill",
+      "selector": "#password",
+      "text": "my_password",
+      "label": "비밀번호 입력"
+    },
+    {
+      "action": "click",
+      "selector": "button[type='submit']",
+      "label": "로그인 버튼 클릭"
+    },
+    {
+      "action": "wait",
+      "selector": ".dashboard",
+      "state": "visible",
+      "timeout": 15000,
+      "on_error": "skip",
+      "label": "대시보드 로딩 대기"
+    },
+    {
+      "action": "screenshot",
+      "path": "after_login.png",
+      "label": "로그인 후 스크린샷"
+    }
+  ]
+}
