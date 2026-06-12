@@ -227,6 +227,7 @@ def run_macro(config_path: str, headless: bool = False, slow_mo: int = 0,
         context: BrowserContext = browser.new_context(
             viewport=viewport,
             user_agent=settings.get("user_agent"),
+            ignore_https_errors=settings.get("ignore_https_errors", True),
         )
         page: Page = context.new_page()
 

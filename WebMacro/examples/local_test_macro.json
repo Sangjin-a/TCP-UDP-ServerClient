@@ -1,0 +1,68 @@
+{
+  "name": "로컬 테스트 폼 자동입력",
+  "settings": {
+    "headless": true,
+    "slow_mo": 0,
+    "browser": "chromium",
+    "viewport": { "width": 1280, "height": 800 }
+  },
+  "steps": [
+    {
+      "action": "navigate",
+      "url": "file:///home/user/TCP-UDP-ServerClient/WebMacro/examples/test_page.html",
+      "label": "로컬 테스트 페이지 열기"
+    },
+    {
+      "action": "fill",
+      "selector": "#name",
+      "text": "홍길동",
+      "label": "이름 입력"
+    },
+    {
+      "action": "fill",
+      "selector": "#email",
+      "text": "hong@example.com",
+      "label": "이메일 입력"
+    },
+    {
+      "action": "select",
+      "selector": "#country",
+      "value": "kr",
+      "label": "국가 선택 (한국)"
+    },
+    {
+      "action": "type",
+      "selector": "#message",
+      "text": "안녕하세요!\n자동 입력 테스트 메시지입니다.",
+      "delay": 40,
+      "label": "메시지 타이핑"
+    },
+    {
+      "action": "check",
+      "selector": "#agree",
+      "checked": true,
+      "label": "약관 동의 체크"
+    },
+    {
+      "action": "screenshot",
+      "path": "before_submit.png",
+      "label": "제출 전 스크린샷"
+    },
+    {
+      "action": "click",
+      "selector": "#submit-btn",
+      "label": "제출 버튼 클릭"
+    },
+    {
+      "action": "wait",
+      "selector": "#result",
+      "state": "visible",
+      "label": "결과 영역 대기"
+    },
+    {
+      "action": "screenshot",
+      "path": "after_submit.png",
+      "label": "제출 후 스크린샷"
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>매크로 테스트 페이지</title>
+  <style>
+    body { font-family: sans-serif; max-width: 600px; margin: 60px auto; padding: 20px; }
+    input, textarea, select { display: block; width: 100%; margin: 8px 0 16px; padding: 8px; font-size: 14px; box-sizing: border-box; }
+    button { padding: 10px 24px; background: #0078d4; color: white; border: none; cursor: pointer; font-size: 14px; }
+    #result { margin-top: 20px; padding: 12px; background: #e8f4fd; display: none; }
+  </style>
+</head>
+<body>
+  <h2>웹 매크로 테스트 폼</h2>
+  <label>이름</label>
+  <input id="name" type="text" placeholder="이름 입력">
+
+  <label>이메일</label>
+  <input id="email" type="email" placeholder="이메일 입력">
+
+  <label>국가</label>
+  <select id="country">
+    <option value="">선택하세요</option>
+    <option value="kr">한국</option>
+    <option value="us">미국</option>
+    <option value="jp">일본</option>
+  </select>
+
+  <label>메시지</label>
+  <textarea id="message" rows="4" placeholder="메시지 입력"></textarea>
+
+  <label><input id="agree" type="checkbox"> 약관에 동의합니다</label>
+  <br><br>
+
+  <button id="submit-btn" onclick="submit()">제출</button>
+
+  <div id="result"></div>
+
+  <script>
+    function submit() {
+      const name = document.getElementById('name').value;
+      const email = document.getElementById('email').value;
+      const country = document.getElementById('country').value;
+      const msg = document.getElementById('message').value;
+      const agree = document.getElementById('agree').checked;
+      const result = document.getElementById('result');
+      result.style.display = 'block';
+      result.innerHTML = `<strong>✓ 제출 완료!</strong><br>
+        이름: ${name}<br>이메일: ${email}<br>국가: ${country}<br>
+        메시지: ${msg}<br>약관동의: ${agree}`;
+    }
+  </script>
+</body>
+</html>
